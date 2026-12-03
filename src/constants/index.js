@@ -13,7 +13,7 @@ export const HERO_CONTENT = {
 };
 
 export const IMPACT_STATS = [
-  { value: 3, prefix: "$", suffix: "M+", label: "Annual savings", detail: "Bayesian NN systems in production at Pratt & Whitney" },
+  { value: 3, prefix: "$", suffix: "M+", label: "Potential annual savings", detail: "Bayesian NN systems at Pratt & Whitney" },
   { value: 38.2, suffix: "%", label: "MAE improvement", detail: "Over Pratt & Whitney's best internal model" },
   { value: 25, suffix: "%", label: "Lower prediction error", detail: "Cogentic deployment in aerospace manufacturing" },
   { value: 500, suffix: "K+", label: "Telemetry points / hour", detail: "Ingested through OPC-UA event-driven pipelines" },
@@ -134,23 +134,11 @@ export const PROJECTS = [
     featured: true,
   },
   {
-    title: "Defendly",
-    type: "Content Safety & Risk Detection",
-    description:
-      "Intelligent traffic-ticket defense platform that analyzes tickets for legal errors, jurisdictional issues, and defense opportunities using advanced AI models.",
-    technologies: ["React", "Next.js", "Python", "AI/ML", "Stripe"],
-    metric: "93% Success Rate",
-    href: "https://defendly.vercel.app",
-    github: "https://github.com/Aymane-Arfaoui/Defendly",
-    featured: false,
-  },
-  {
-    title: "Almentor",
+    title: "Dataground",
     type: "AI Math Explainer",
     description:
-      "Desktop app that transforms screenshots of math problems into animated video explanations using Manim and AI. Reached 12k users in 3 months.",
+      "Desktop app that transforms screenshots of math problems into animated video explanations using Manim and AI.",
     technologies: ["Electron", "Python", "Manim", "OpenAI API", "AWS"],
-    metric: "12k Users in 3 Months",
     href: "https://trydataground.com",
     github: "https://github.com/Aymane-Arfaoui/Almentor",
     featured: false,
@@ -187,7 +175,7 @@ export const EXPERIENCES = [
     description:
       "Built aerospace ML infrastructure including Bayesian Monte Carlo surrogate models, OPC-UA real-time data pipelines, and defect-prediction systems. Developed patented architectures for digital-twin reality-gap analysis and 3D visualization. Led the AeroML platform that outperformed internal baselines by 38.2% MAE.",
     technologies: ["Python", "React", "FastAPI", "AWS", "TensorFlow", "OPC-UA", "D3.js", "Docker"],
-    impact: "38.2% MAE Improvement · $3M+ Savings",
+    impact: "38.2% MAE Improvement · $3M+ Potential Savings",
   },
 ];
 
@@ -261,7 +249,7 @@ export const PATENTS = [
     title: "Scalable Bayesian Monte Carlo for Aerospace EDM",
     status: "Patent Pending",
     description:
-      "Surrogate-model-driven framework predicting electrode consumption using UTM-based depth sensing. Saves millions annually in manufacturing costs.",
+      "Surrogate-model-driven framework predicting electrode consumption using UTM-based depth sensing. Potential to save millions annually in manufacturing costs.",
   },
   {
     title: "Reality-Gap Analysis for Digital Twins",

@@ -3,13 +3,11 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { PROJECTS } from '../constants';
 import { SectionHeader } from './ui/motion';
 import capstoneTeam from '../assets/CapstoneTeam-web.jpg';
-import defendly from '../assets/defendly-web.jpg';
-import almentor from '../assets/almentor-web.jpg';
+import dataground from '../assets/almentor-web.jpg';
 
 const images = {
   AeroML: capstoneTeam,
-  Defendly: defendly,
-  Almentor: almentor,
+  Dataground: dataground,
 };
 
 const accents = [
