@@ -16,7 +16,7 @@ export const IMPACT_STATS = [
   { value: 38.2, suffix: "%", label: "MAE improvement", detail: "Over Pratt & Whitney's best internal production model" },
   { value: 23, suffix: "%", label: "Gain in conforming parts", detail: "Pratt & Whitney turbine-disk lines" },
   { value: 18, suffix: "%", label: "Fewer quality notifications", detail: "From surfacing unified signals to engineers in near real time" },
-  { value: 38, suffix: "%", label: "Lower prediction error", detail: "Forward-deployed models in aerospace manufacturing" },
+  { value: 38, suffix: "%", label: "Lower prediction error", detail: "ML models in aerospace manufacturing" },
   { value: 16, suffix: "%", label: "Less downtime", detail: "SPC & anomaly-detection systems at Pratt & Whitney" },
   { value: 3, prefix: "$", suffix: "M+", label: "Potential annual savings", detail: "Bayesian NN systems cutting scrap & rework" },
 ];
@@ -159,11 +159,11 @@ export const PROJECTS = [
   },
   {
     title: "Turbine-Disk Data Platform",
-    type: "Forward-deployed · Pratt & Whitney",
+    type: "Consulting engagement · Pratt & Whitney",
     description:
-      "Forward-deployed data platform on Pratt & Whitney's turbine-disk lines that unifies telemetry, maintenance records, and inspection data, with ML on top. 23% more conforming parts and 18% fewer quality notifications.",
+      "Data platform built on-site for Pratt & Whitney's turbine-disk lines that unifies telemetry, maintenance records, and inspection data, with ML on top. 23% more conforming parts and 18% fewer quality notifications.",
     technologies: ["Python", "FastAPI", "React", "TypeScript", "Docker", "AutoML"],
-    metric: "38% Lower Prediction Error",
+    metric: "23% More Conforming Parts",
     href: "#experience",
     featured: true,
   },
@@ -182,11 +182,11 @@ export const PROJECTS = [
 export const EXPERIENCES = [
   {
     period: "03/2026 – Present",
-    role: "Forward-Deployed AI & Data Engineer",
-    company: "Cogentic",
+    role: "AI & Data Engineering Consultant",
+    company: "Cogentic Consulting",
     location: "Montreal, QC",
     description:
-      "Small AI and data engineering practice for industrial manufacturing. Worked on-site with Pratt & Whitney, connecting a live production system and unifying process telemetry, maintenance records, and PI Web inspection data into one queryable source of truth for engineers. On turbine-disk lines this drove a 23% gain in conforming-part quality and 18% fewer quality notifications, and the models cut prediction error by 38%.",
+      "AI and data engineering consulting for industrial manufacturing clients. Worked on-site with Pratt & Whitney, connecting a live production system and unifying process telemetry, maintenance records, and PI Web inspection data into one queryable source of truth for engineers. On turbine-disk lines this drove a 23% gain in conforming-part quality and 18% fewer quality notifications.",
     technologies: ["Python", "FastAPI", "React", "TypeScript", "OPC-UA", "Docker", "AutoML"],
     impact: "23% More Conforming Parts",
   },
