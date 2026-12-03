@@ -3,21 +3,20 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { HERO_CONTENT, CONTACT } from '../constants';
 import { EASE, PrimaryButton, GhostButton } from './ui/motion';
 
+// The entrance runs as CSS animations so it starts on the first paint and stays
+// smooth while the 3D scene initialises on the main thread.
+const enter = (delay) => ({ animationDelay: `${delay}ms` });
+
 const HeroScene = lazy(() => import('./three/HeroScene'));
 
-function Letters({ text, start, className }) {
+function Letters({ text, className, delay = 0 }) {
   return (
     <span className={className} aria-label={text}>
       {text.split('').map((char, i) => (
         <span key={i} className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom" aria-hidden>
-          <motion.span
-            className="inline-block"
-            initial={{ y: '115%' }}
-            animate={start ? { y: '0%' } : {}}
-            transition={{ duration: 1.1, ease: EASE, delay: 0.1 + i * 0.045 }}
-          >
+          <span className="hero-letter" style={enter(delay + i * 22)}>
             {char === ' ' ? '\u00A0' : char}
-          </motion.span>
+          </span>
         </span>
       ))}
     </span>
@@ -52,34 +51,32 @@ function RotatingRole({ roles }) {
   );
 }
 
-const Hero = ({ ready }) => {
+const Hero = () => {
   const { scrollY } = useScroll();
+
+  // Let the text paint before the 3D scene starts work on the main thread.
+  const [sceneReady, setSceneReady] = useState(false);
+  useEffect(() => {
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setSceneReady(true));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const contentY = useTransform(scrollY, [0, 800], [0, 180]);
   const contentOpacity = useTransform(scrollY, [0, 600], [1, 0]);
-
-  const appear = (delay) => ({
-    initial: { opacity: 0, y: 30 },
-    animate: ready ? { opacity: 1, y: 0 } : {},
-    transition: { duration: 1, ease: EASE, delay },
-  });
 
   return (
     <section id="about" className="relative min-h-[100svh] overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-60" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(34,211,238,0.12),transparent_55%)]" />
 
-      <motion.div
-        className="absolute inset-0 lg:left-[30%]"
-        initial={{ opacity: 0, scale: 0.85 }}
-        animate={ready ? { opacity: 1, scale: 1 } : {}}
-        transition={{ duration: 2, ease: EASE, delay: 0.3 }}
-      >
-        {ready && (
+      <div className="absolute inset-0 lg:left-[30%]">
+        {sceneReady && (
           <Suspense fallback={null}>
             <HeroScene className="h-full w-full" />
           </Suspense>
         )}
-      </motion.div>
+      </div>
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/70 to-transparent lg:via-navy-950/40" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy-950 to-transparent" />
@@ -88,48 +85,46 @@ const Hero = ({ ready }) => {
         style={{ y: contentY, opacity: contentOpacity }}
         className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-6 pb-24 pt-32"
       >
-        <motion.div {...appear(0)} className="mb-8 inline-flex w-fit items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 backdrop-blur">
+        <div style={enter(0)} className="hero-in mb-8 inline-flex w-fit items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 backdrop-blur">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400" />
           </span>
           <span className="font-mono text-xs tracking-wider text-slate-300">{HERO_CONTENT.label}</span>
-        </motion.div>
+        </div>
 
         <h1 className="font-display font-bold leading-[0.9] tracking-tighter">
-          <Letters text="Aymane" start={ready} className="block text-[17vw] sm:text-[13vw] lg:text-[9.5rem] text-slate-50" />
-          <Letters text="Arfaoui" start={ready} className="block text-[17vw] sm:text-[13vw] lg:text-[9.5rem] text-outline" />
+          <Letters text="Aymane" className="block text-[17vw] sm:text-[13vw] lg:text-[9.5rem] text-slate-50" />
+          <Letters text="Arfaoui" delay={80} className="block text-[17vw] sm:text-[13vw] lg:text-[9.5rem] text-outline" />
         </h1>
 
-        <motion.p {...appear(0.7)} className="mt-8 font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-slate-200">
+        <p style={enter(180)} className="hero-in mt-8 font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-slate-200">
           {HERO_CONTENT.headline} <br />
           <span className="text-slate-400">Specializing in</span> <RotatingRole roles={HERO_CONTENT.rotatingRoles} />
-        </motion.p>
+        </p>
 
-        <motion.p {...appear(0.85)} className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-slate-400">
+        <p style={enter(260)} className="hero-in mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-slate-400">
           {HERO_CONTENT.subheadline}
-        </motion.p>
+        </p>
 
-        <motion.div {...appear(1)} className="mt-10 flex flex-wrap gap-4">
+        <div style={enter(340)} className="hero-in mt-10 flex flex-wrap gap-4">
           <PrimaryButton href={HERO_CONTENT.cta.primary.href}>{HERO_CONTENT.cta.primary.text}</PrimaryButton>
           <GhostButton href={HERO_CONTENT.cta.secondary.href}>{HERO_CONTENT.cta.secondary.text}</GhostButton>
-        </motion.div>
+        </div>
 
-        <motion.div {...appear(1.15)} className="mt-14 flex flex-wrap gap-x-8 gap-y-3">
+        <div style={enter(420)} className="hero-in mt-14 flex flex-wrap gap-x-8 gap-y-3">
           {HERO_CONTENT.highlights.map((h, i) => (
             <div key={h} className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-slate-400">
               <span className="text-cyan-400">0{i + 1}</span>
               {h}
             </div>
           ))}
-        </motion.div>
+        </div>
       </motion.div>
 
-      <motion.div
-        className="absolute bottom-8 left-6 right-6 z-10 mx-auto flex max-w-7xl items-end justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-slate-500"
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : {}}
-        transition={{ delay: 1.6, duration: 1 }}
+      <div
+        style={enter(600)}
+        className="hero-in absolute bottom-8 left-6 right-6 z-10 mx-auto flex max-w-7xl items-end justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-slate-500"
       >
         <div className="flex items-center gap-3">
           <div className="relative h-10 w-[1px] overflow-hidden bg-white/10">
@@ -145,7 +140,7 @@ const Hero = ({ ready }) => {
           <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300 transition-colors">GitHub</a>
           <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300 transition-colors">LinkedIn</a>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

@@ -14,6 +14,8 @@ import {
   stagger,
 } from './ui/motion';
 
+import DeferredScene from './three/DeferredScene';
+
 const MedallionScene = lazy(() => import('./three/MedallionScene'));
 
 function SubHeading({ label, title }) {
@@ -144,9 +146,11 @@ function Architecture() {
     <div className="mb-32 grid items-center gap-12 lg:grid-cols-2">
       <div className="relative order-2 aspect-square w-full lg:order-1">
         <div className="absolute inset-[15%] rounded-full bg-cyan-500/10 blur-[80px]" />
-        <Suspense fallback={null}>
-          <MedallionScene className="absolute inset-0" />
-        </Suspense>
+        <DeferredScene className="absolute inset-0">
+          <Suspense fallback={null}>
+            <MedallionScene className="h-full w-full" />
+          </Suspense>
+        </DeferredScene>
       </div>
       <div className="order-1 lg:order-2">
         <SubHeading label="Data pipeline" title="Medallion architecture" />
@@ -221,6 +225,8 @@ function Role() {
         <motion.img
           src={capstoneTeam}
           alt="The AeroML team at the Concordia Capstone Showcase"
+          loading="lazy"
+          decoding="async"
           style={{ y: imgY }}
           className="absolute inset-0 h-[120%] w-full -top-[10%] object-cover"
         />

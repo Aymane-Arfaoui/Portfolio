@@ -5,6 +5,7 @@ const SceneCanvas = ({ children, camera, className = '', dpr = [1, 1.5], eventSo
   const ref = useRef(null);
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -19,7 +20,11 @@ const SceneCanvas = ({ children, camera, className = '', dpr = [1, 1.5], eventSo
   }, []);
 
   return (
-    <div ref={ref} className={className}>
+    <div
+      ref={ref}
+      className={className}
+      style={{ opacity: live ? 1 : 0, transition: 'opacity 0.8s ease-out' }}
+    >
       {mounted && (
         <Canvas
           camera={camera}
@@ -28,6 +33,7 @@ const SceneCanvas = ({ children, camera, className = '', dpr = [1, 1.5], eventSo
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
           eventSource={eventSource}
           eventPrefix="client"
+          onCreated={() => requestAnimationFrame(() => setLive(true))}
         >
           <Suspense fallback={null}>{children}</Suspense>
         </Canvas>
