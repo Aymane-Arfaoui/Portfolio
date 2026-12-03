@@ -2,21 +2,21 @@ export const HERO_CONTENT = {
   label: "AI Engineer · Aerospace · Forward Deployed",
   headline: "I build AI that aerospace engineers trust.",
   subheadline:
-    "AI engineer and founder who has spent the last three years inside aerospace — at Pratt & Whitney, then forward-deployed on its turbine-disk lines with my own startup. I connect fragmented maintenance, inspection, and telemetry data into one source of truth, then put ML and AI agents on top that engineers can review, understand, and sign off on.",
+    "AI engineer who has spent the last three years inside aerospace — at Pratt & Whitney, then forward-deployed on its turbine-disk lines. I connect fragmented maintenance, inspection, and telemetry data into one source of truth, then put ML and AI agents on top that engineers can review, understand, and sign off on.",
   cta: {
     primary: { text: "See my aerospace work", href: "#aerospace" },
-    secondary: { text: "Visit Cogentic", href: "https://cogentichq.com/" },
+    secondary: { text: "Get in touch", href: "#contact" },
     tertiary: { text: "Get in Touch", href: "#contact" },
   },
   rotatingRoles: ["AI agents", "aerospace data platforms", "ML for production lines", "human-in-the-loop AI"],
-  highlights: ["2.5+ yrs at Pratt & Whitney", "3 aerospace patents pending", "Forward-deployed founder"],
+  highlights: ["2.5+ yrs at Pratt & Whitney", "3 aerospace patents pending", "Forward-deployed on turbine-disk lines"],
 };
 
 export const IMPACT_STATS = [
   { value: 38.2, suffix: "%", label: "MAE improvement", detail: "Over Pratt & Whitney's best internal production model" },
-  { value: 23, suffix: "%", label: "Gain in conforming parts", detail: "Turbine-disk lines, Cogentic × Pratt & Whitney" },
-  { value: 15, suffix: "%", label: "Fewer quality notifications", detail: "From surfacing unified signals to engineers in near real time" },
-  { value: 25, suffix: "%", label: "Lower prediction error", detail: "Cogentic platform in aerospace manufacturing" },
+  { value: 23, suffix: "%", label: "Gain in conforming parts", detail: "Pratt & Whitney turbine-disk lines" },
+  { value: 18, suffix: "%", label: "Fewer quality notifications", detail: "From surfacing unified signals to engineers in near real time" },
+  { value: 38, suffix: "%", label: "Lower prediction error", detail: "Forward-deployed models in aerospace manufacturing" },
   { value: 16, suffix: "%", label: "Less downtime", detail: "SPC & anomaly-detection systems at Pratt & Whitney" },
   { value: 3, prefix: "$", suffix: "M+", label: "Potential annual savings", detail: "Bayesian NN systems cutting scrap & rework" },
 ];
@@ -117,7 +117,7 @@ export const AEROML = {
     { title: "Prediction Interface", description: "Upload new data, select a model, get instant predictions" },
     { title: "Desktop Packaging", description: "Electron-wrapped local-first app — no cloud dependency required" },
   ],
-  role: "Founder, technical lead, and team lead. Architected the system, defined the roadmap, coordinated a team of 10+ engineers across frontend, backend, ML, deployment, and documentation. Directed backend and ML strategy, led stakeholder communication with Pratt & Whitney, executed release management, and delivered the final presentation.",
+  role: "Technical lead and team lead. Architected the system, defined the roadmap, coordinated a team of 10+ engineers across frontend, backend, ML, deployment, and documentation. Directed backend and ML strategy, led stakeholder communication with Pratt & Whitney, executed release management, and delivered the final presentation.",
   techStack: [
     "Python",
     "FastAPI",
@@ -158,13 +158,13 @@ export const PROJECTS = [
     featured: true,
   },
   {
-    title: "Cogentic",
-    type: "Data Engineering & ML for Manufacturing",
+    title: "Turbine-Disk Data Platform",
+    type: "Forward-deployed · Pratt & Whitney",
     description:
-      "Co-founded an AI startup whose full-stack platform centralizes fragmented production data and automates ML workflows for industrial manufacturing. Deployed in aerospace manufacturing, reducing prediction error by 25%.",
+      "Forward-deployed data platform on Pratt & Whitney's turbine-disk lines that unifies telemetry, maintenance records, and inspection data, with ML on top. 23% more conforming parts and 18% fewer quality notifications.",
     technologies: ["Python", "FastAPI", "React", "TypeScript", "Docker", "AutoML"],
-    metric: "25% Lower Prediction Error",
-    href: "https://cogentichq.com/",
+    metric: "38% Lower Prediction Error",
+    href: "#experience",
     featured: true,
   },
   {
@@ -182,14 +182,13 @@ export const PROJECTS = [
 export const EXPERIENCES = [
   {
     period: "03/2026 – Present",
-    role: "Co-Founder & CEO",
+    role: "Forward-Deployed AI & Data Engineer",
     company: "Cogentic",
     location: "Montreal, QC",
     description:
-      "Co-founded an AI startup building data engineering and machine learning solutions for industrial manufacturing. Led a forward-deployed engagement with Pratt & Whitney, connecting a live production system to our platform and unifying process telemetry, maintenance records, and PI Web inspection data into one queryable source of truth. On turbine-disk lines this drove a 23% gain in conforming-part quality and 15% fewer quality notifications, and our models cut prediction error by 25%.",
+      "Small AI and data engineering practice for industrial manufacturing. Worked on-site with Pratt & Whitney, connecting a live production system and unifying process telemetry, maintenance records, and PI Web inspection data into one queryable source of truth for engineers. On turbine-disk lines this drove a 23% gain in conforming-part quality and 18% fewer quality notifications, and the models cut prediction error by 38%.",
     technologies: ["Python", "FastAPI", "React", "TypeScript", "OPC-UA", "Docker", "AutoML"],
     impact: "23% More Conforming Parts",
-    href: "https://cogentichq.com/",
   },
   {
     period: "04/2026 – 07/2026",

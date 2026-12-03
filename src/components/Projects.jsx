@@ -17,7 +17,7 @@ const accents = [
   'from-amber-500/25 via-orange-500/10 to-transparent',
 ];
 
-function CogenticVisual() {
+function PlatformVisual() {
   return (
     <div className="relative h-full w-full overflow-hidden bg-navy-950">
       <div className="absolute inset-0 grid-bg opacity-80" />
@@ -32,8 +32,10 @@ function CogenticVisual() {
           <span className="absolute -top-1 left-1/2 h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_12px_#67e8f9]" />
         </motion.div>
       ))}
-      <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-500 font-display text-3xl font-bold text-navy-950 shadow-[0_0_60px_rgba(34,211,238,0.5)]">
-        C
+      <div className="absolute left-1/2 top-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-500 font-mono text-[9px] font-semibold uppercase tracking-wider text-navy-950 shadow-[0_0_60px_rgba(34,211,238,0.5)]">
+        <span>Telemetry</span>
+        <span>Maintenance</span>
+        <span>Inspection</span>
       </div>
     </div>
   );
@@ -60,7 +62,13 @@ function ProjectCard({ project, index, total, progress }) {
               <span className="h-px w-8 bg-white/20" />
               {project.type}
             </div>
-            <h3 className="font-display text-5xl lg:text-7xl font-bold tracking-tighter text-slate-50">{project.title}</h3>
+            <h3
+              className={`font-display font-bold tracking-tighter text-slate-50 ${
+                project.title.length > 14 ? 'text-4xl lg:text-5xl' : 'text-5xl lg:text-7xl'
+              }`}
+            >
+              {project.title}
+            </h3>
             <p className="mt-6 max-w-md leading-relaxed text-slate-400">{project.description}</p>
           </div>
 
@@ -83,7 +91,7 @@ function ProjectCard({ project, index, total, progress }) {
                 {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy-950 transition-shadow hover:shadow-[0_0_30px_rgba(34,211,238,0.5)]"
               >
-                {project.href.startsWith('#') ? 'Read case study' : 'Visit project'} →
+                {project.href === '#aeroml' ? 'Read case study' : project.href.startsWith('#') ? 'See details' : 'Visit project'} →
               </a>
               {project.github && (
                 <a
@@ -110,7 +118,7 @@ function ProjectCard({ project, index, total, progress }) {
               <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/20 to-transparent" />
             </>
           ) : (
-            <CogenticVisual />
+            <PlatformVisual />
           )}
         </div>
       </motion.article>

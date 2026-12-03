@@ -91,7 +91,6 @@ const Footer = () => (
         <div className="flex gap-6">
           <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300 transition-colors">GitHub</a>
           <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300 transition-colors">LinkedIn</a>
-          <a href={CONTACT.cogentic} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300 transition-colors">Cogentic</a>
           <a href={`tel:${CONTACT.phone}`} className="hover:text-cyan-300 transition-colors">{CONTACT.phone}</a>
         </div>
       </div>

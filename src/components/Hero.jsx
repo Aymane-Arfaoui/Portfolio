@@ -110,9 +110,7 @@ const Hero = ({ ready }) => {
 
         <motion.div {...appear(1)} className="mt-10 flex flex-wrap gap-4">
           <PrimaryButton href={HERO_CONTENT.cta.primary.href}>{HERO_CONTENT.cta.primary.text}</PrimaryButton>
-          <GhostButton href={HERO_CONTENT.cta.secondary.href} external>
-            {HERO_CONTENT.cta.secondary.text} ↗
-          </GhostButton>
+          <GhostButton href={HERO_CONTENT.cta.secondary.href}>{HERO_CONTENT.cta.secondary.text}</GhostButton>
         </motion.div>
 
         <motion.div {...appear(1.15)} className="mt-14 flex flex-wrap gap-x-8 gap-y-3">
