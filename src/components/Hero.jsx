@@ -100,8 +100,8 @@ const Hero = ({ ready }) => {
         </h1>
 
         <motion.p {...appear(0.7)} className="mt-8 font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-slate-200">
-          {HERO_CONTENT.headline.replace(/\.$/, '')} — <br />
-          building <RotatingRole roles={HERO_CONTENT.rotatingRoles} />
+          {HERO_CONTENT.headline} <br />
+          <span className="text-slate-400">Specializing in</span> <RotatingRole roles={HERO_CONTENT.rotatingRoles} />
         </motion.p>
 
         <motion.p {...appear(0.85)} className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-slate-400">

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
+import Aerospace from './components/Aerospace';
 import Impact from './components/Impact';
 import AeroMLCaseStudy from './components/AeroMLCaseStudy';
 import Projects from './components/Projects';
@@ -28,10 +29,11 @@ const App = () => {
       <main>
         <Hero ready={ready} />
         <Marquee />
+        <Aerospace />
         <Impact />
+        <Experience />
         <AeroMLCaseStudy />
         <Projects />
-        <Experience />
         <Skills />
         <Education />
         <PatentsLeadership />

@@ -1,30 +1,64 @@
 export const HERO_CONTENT = {
-  label: "Software Engineer · ML Systems · Founder",
-  headline: "I ship production systems that scale.",
+  label: "AI Engineer · Aerospace · Forward Deployed",
+  headline: "I build AI that aerospace engineers trust.",
   subheadline:
-    "Full-stack engineer and founder with deep experience in ML infrastructure, data platforms, and distributed systems. From leading a 10-engineer team that beat Pratt & Whitney's best model by 38.2%, to deploying autonomous AI agents in production — I build software that works at scale and solves hard problems.",
+    "AI engineer and founder who has spent the last three years inside aerospace — at Pratt & Whitney, then forward-deployed on its turbine-disk lines with my own startup. I connect fragmented maintenance, inspection, and telemetry data into one source of truth, then put ML and AI agents on top that engineers can review, understand, and sign off on.",
   cta: {
-    primary: { text: "View AeroML Case Study", href: "#aeroml" },
+    primary: { text: "See my aerospace work", href: "#aerospace" },
     secondary: { text: "Visit Cogentic", href: "https://cogentichq.com/" },
     tertiary: { text: "Get in Touch", href: "#contact" },
   },
-  rotatingRoles: ["ML systems", "data platforms", "AI agents", "distributed systems"],
-  highlights: ["Georgia Tech MSCS", "3 Patents Pending", "Co-Founder @ Cogentic"],
+  rotatingRoles: ["AI agents", "aerospace data platforms", "ML for production lines", "human-in-the-loop AI"],
+  highlights: ["2.5+ yrs at Pratt & Whitney", "3 aerospace patents pending", "Forward-deployed founder"],
 };
 
 export const IMPACT_STATS = [
-  { value: 3, prefix: "$", suffix: "M+", label: "Potential annual savings", detail: "Bayesian NN systems at Pratt & Whitney" },
-  { value: 38.2, suffix: "%", label: "MAE improvement", detail: "Over Pratt & Whitney's best internal model" },
-  { value: 25, suffix: "%", label: "Lower prediction error", detail: "Cogentic deployment in aerospace manufacturing" },
-  { value: 500, suffix: "K+", label: "Telemetry points / hour", detail: "Ingested through OPC-UA event-driven pipelines" },
-  { value: 2, suffix: "M+", label: "Records / day", detail: "Processed by production ETL pipelines" },
-  { value: 3, suffix: "", label: "Patents pending", detail: "Bayesian Monte Carlo, digital twins, 3D visualization" },
+  { value: 38.2, suffix: "%", label: "MAE improvement", detail: "Over Pratt & Whitney's best internal production model" },
+  { value: 23, suffix: "%", label: "Gain in conforming parts", detail: "Turbine-disk lines, Cogentic × Pratt & Whitney" },
+  { value: 15, suffix: "%", label: "Fewer quality notifications", detail: "From surfacing unified signals to engineers in near real time" },
+  { value: 25, suffix: "%", label: "Lower prediction error", detail: "Cogentic platform in aerospace manufacturing" },
+  { value: 16, suffix: "%", label: "Less downtime", detail: "SPC & anomaly-detection systems at Pratt & Whitney" },
+  { value: 3, prefix: "$", suffix: "M+", label: "Potential annual savings", detail: "Bayesian NN systems cutting scrap & rework" },
 ];
+
+export const AEROSPACE = {
+  intro:
+    "Every aerospace operation I've worked in had the same problem: the data engineers need lives in five systems that don't talk to each other. My work follows one pattern — connect what's already there, unify it into one trustworthy model, then let software do the heavy lifting while engineers stay in control.",
+  steps: [
+    {
+      step: "Connect",
+      title: "Plug into the systems that already run the floor",
+      body:
+        "Built and maintained OPC-UA event-driven ETL pipelines on a live Pratt & Whitney production system, pulling process telemetry, maintenance records, and PI Web inspection data without replacing anything upstream.",
+      proof: ["500K+ telemetry points / hour", "2M+ records / day", "OPC-UA · PI Web API · Kafka"],
+    },
+    {
+      step: "Unify",
+      title: "One source of truth engineers can query",
+      body:
+        "Architected a Bronze → Silver → Gold medallion lifecycle with versioned schemas and data-quality contracts, so telemetry, maintenance, and inspection data stay linked and reliable as upstream systems change.",
+      proof: ["Versioned schemas", "Data-quality contracts", "Reproducible lineage"],
+    },
+    {
+      step: "Act",
+      title: "AI that does the work, engineers that sign off",
+      body:
+        "Shipped Claude-powered agents that plan tasks and call third-party systems through MCP, plus an AutoML engine whose LLM guidance and SHAP explanations show engineers exactly why a model says what it says.",
+      proof: ["Claude agents + MCP tools", "SHAP explainability", "Human review by design"],
+    },
+  ],
+  principles: [
+    { title: "Engineers stay in control", body: "Models and agents explain their reasoning. People review and approve." },
+    { title: "Work on top of existing systems", body: "Integrate with what the operation already trusts instead of replacing it." },
+    { title: "Measure it on the floor", body: "Success is fewer quality notifications and less downtime, not a demo." },
+    { title: "Own it end to end", body: "From the customer conversation to the pipeline to the deployed model." },
+  ],
+};
 
 export const MARQUEE_TECH = [
   "Python", "TypeScript", "React", "FastAPI", "Claude API", "MCP", "AutoGluon", "XGBoost",
   "LightGBM", "Kafka", "PostgreSQL", "Redis", "Docker", "Kubernetes", "Terraform", "AWS",
-  "GCP", "OPC-UA", "DuckDB", "GitHub Actions", "C++", "Go",
+  "GCP", "OPC-UA", "PI Web API", "SHAP", "DuckDB", "GitHub Actions", "C++", "Go",
 ];
 
 export const AEROML = {
@@ -152,9 +186,9 @@ export const EXPERIENCES = [
     company: "Cogentic",
     location: "Montreal, QC",
     description:
-      "Co-founded an AI startup building data engineering and machine learning solutions for industrial manufacturing. Lead technical development of a full-stack platform that centralizes fragmented production data, automates ML workflows, and helps engineers optimize manufacturing processes. Deployed in an aerospace manufacturing environment, reducing prediction error by 25%.",
-    technologies: ["Python", "FastAPI", "React", "TypeScript", "Docker", "AutoML"],
-    impact: "25% Lower Prediction Error",
+      "Co-founded an AI startup building data engineering and machine learning solutions for industrial manufacturing. Led a forward-deployed engagement with Pratt & Whitney, connecting a live production system to our platform and unifying process telemetry, maintenance records, and PI Web inspection data into one queryable source of truth. On turbine-disk lines this drove a 23% gain in conforming-part quality and 15% fewer quality notifications, and our models cut prediction error by 25%.",
+    technologies: ["Python", "FastAPI", "React", "TypeScript", "OPC-UA", "Docker", "AutoML"],
+    impact: "23% More Conforming Parts",
     href: "https://cogentichq.com/",
   },
   {
@@ -163,9 +197,9 @@ export const EXPERIENCES = [
     company: "Lexsy AI",
     location: "Remote",
     description:
-      "Developed autonomous AI agents and cloud infrastructure for legal-tech applications. Built Python agents powered by Claude, integrated third-party APIs through MCP, and developed multimodal capabilities with real-time voice and screen sharing. Deployed and optimized AI services on AWS with Docker, improving inference efficiency through caching, model routing, and context optimization.",
+      "Developed autonomous AI agents and cloud infrastructure for legal-tech applications. Built Python agents powered by Claude that plan tasks and act on third-party systems through MCP, with real-time voice and screen sharing so people could collaborate with and supervise the agent as it worked. Deployed and optimized the services on AWS with Docker, improving inference efficiency through caching, model routing, and context optimization.",
     technologies: ["Python", "Claude API", "MCP", "AWS", "Docker"],
-    impact: "Production Agent Deployment",
+    impact: "Agents in Production",
   },
   {
     period: "09/2023 – 04/2026",
@@ -173,8 +207,8 @@ export const EXPERIENCES = [
     company: "Pratt & Whitney / RTX",
     location: "Longueuil, QC",
     description:
-      "Built aerospace ML infrastructure including Bayesian Monte Carlo surrogate models, OPC-UA real-time data pipelines, and defect-prediction systems. Developed patented architectures for digital-twin reality-gap analysis and 3D visualization. Led the AeroML platform that outperformed internal baselines by 38.2% MAE.",
-    technologies: ["Python", "React", "FastAPI", "AWS", "TensorFlow", "OPC-UA", "D3.js", "Docker"],
+      "Built backend and ML infrastructure for aerospace manufacturing. Ingested 500K+ telemetry points per hour through OPC-UA event-driven pipelines, ran ETL processing 2M+ records a day, and shipped SPC and anomaly-detection systems that cut downtime 16%. Invented Bayesian Monte Carlo surrogate models for uncertainty-aware predictions (patent pending) and led the AeroML platform that beat the best production baseline by 38.2% MAE.",
+    technologies: ["Python", "FastAPI", "React", "OPC-UA", "AWS", "TensorFlow", "Docker"],
     impact: "38.2% MAE Improvement · $3M+ Potential Savings",
   },
 ];
@@ -199,12 +233,16 @@ export const SKILLS = {
     "PostgreSQL",
     "Redis",
     "MQTT",
+    "OPC-UA",
+    "ETL / Medallion",
     "Distributed Systems",
   ],
   ai_ml: [
     "LLMs",
     "AI Agents",
     "Claude API",
+    "MCP / Tool Use",
+    "Explainable AI (SHAP)",
     "Bayesian Methods",
     "AutoML / HPO",
     "CASH Algorithms",

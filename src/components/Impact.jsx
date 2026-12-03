@@ -15,7 +15,7 @@ const spans = [
 const Impact = () => (
   <section id="impact" className="relative py-32">
     <div className="mx-auto max-w-7xl px-6">
-      <SectionHeader index="01" label="Impact" title="Numbers that shipped" accent="to production." />
+      <SectionHeader index="02" label="Impact" title="Measured on" accent="the shop floor." />
 
       <motion.div
         className="grid auto-rows-[minmax(180px,auto)] gap-4 md:grid-cols-6"

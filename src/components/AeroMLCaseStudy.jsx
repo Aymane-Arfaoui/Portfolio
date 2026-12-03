@@ -292,7 +292,7 @@ const AeroMLCaseStudy = () => (
   <section id="aeroml" className="relative py-32">
     <div className="pointer-events-none absolute left-1/2 top-40 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-cyan-600/[0.06] blur-[140px]" />
     <div className="relative mx-auto max-w-7xl px-6">
-      <SectionHeader index="02" label="Featured case study" title="AeroML." accent="Weeks to minutes." />
+      <SectionHeader index="04" label="Featured case study" title="AeroML." accent="Weeks to minutes." />
       <Intro />
       <VideoReveal />
       <ProblemSolution />

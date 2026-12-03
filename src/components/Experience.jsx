@@ -82,7 +82,7 @@ const Experience = () => {
   return (
     <section id="experience" className="relative py-32">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader index="04" label="Experience" title="Where I've" accent="shipped." />
+        <SectionHeader index="03" label="Experience" title="Where I've" accent="shipped." />
         <div ref={ref} className="relative">
           <div className="absolute bottom-0 left-0 top-0 w-px bg-white/10 md:left-[220px]" />
           <motion.div

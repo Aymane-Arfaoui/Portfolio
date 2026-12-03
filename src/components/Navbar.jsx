@@ -5,11 +5,11 @@ import { EASE } from './ui/motion';
 
 const navLinks = [
   { label: 'Home', href: '#about' },
+  { label: 'Aerospace', href: '#aerospace' },
   { label: 'Impact', href: '#impact' },
+  { label: 'Experience', href: '#experience' },
   { label: 'AeroML', href: '#aeroml' },
   { label: 'Work', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
 

@@ -6,7 +6,7 @@ import { SectionHeader, TiltCard, fadeUp, stagger } from './ui/motion';
 const Education = () => (
   <section id="education" className="relative py-32">
     <div className="mx-auto max-w-7xl px-6">
-      <SectionHeader index="06" label="Education" title="Always" accent="learning." />
+      <SectionHeader index="07" label="Education" title="Always" accent="learning." />
       <motion.div
         className="grid gap-6 md:grid-cols-2"
         variants={stagger(0.15)}

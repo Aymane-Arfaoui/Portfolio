@@ -45,7 +45,7 @@ const Footer = () => (
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: EASE }}
         >
-          <span className="font-mono text-xs text-cyan-400">08</span>
+          <span className="font-mono text-xs text-cyan-400">09</span>
           <span className="h-px w-10 bg-gradient-to-r from-cyan-400 to-transparent" />
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-slate-400">Contact</span>
         </motion.div>
@@ -62,8 +62,9 @@ const Footer = () => (
           transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
           className="mt-10 max-w-xl text-lg leading-relaxed text-slate-400"
         >
-          I'm looking for roles where I can build high-impact systems at scale — data platforms, ML infrastructure,
-          distributed systems, or anything that ships real software to real users.
+          I want to build AI that makes aerospace operations faster and safer — agents that do real engineering work,
+          the data platforms underneath them, and the forward-deployed work of getting them live alongside the people
+          who sign off.
         </motion.p>
 
         <motion.div

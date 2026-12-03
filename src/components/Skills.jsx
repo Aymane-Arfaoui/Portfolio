@@ -22,7 +22,7 @@ const Skills = () => {
     <section id="skills" className="relative overflow-hidden py-32">
       <div className="pointer-events-none absolute left-0 top-1/3 h-[500px] w-[500px] rounded-full bg-violet-600/[0.08] blur-[140px]" />
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader index="05" label="Toolkit" title="The stack" accent="I reach for." />
+        <SectionHeader index="06" label="Toolkit" title="The stack" accent="I reach for." />
 
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div className="relative aspect-square w-full">

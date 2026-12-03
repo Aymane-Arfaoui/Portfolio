@@ -32,7 +32,7 @@ function PatentRow({ patent, index }) {
 const PatentsLeadership = () => (
   <section id="patents" className="relative py-32">
     <div className="mx-auto max-w-7xl px-6">
-      <SectionHeader index="07" label="Innovation" title="Patents &" accent="leadership." />
+      <SectionHeader index="08" label="Innovation" title="Patents &" accent="leadership." />
 
       <div className="border-b border-white/10">
         {PATENTS.map((p, i) => (

@@ -125,7 +125,7 @@ const Projects = () => {
   return (
     <section id="projects" className="relative pt-32">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader index="03" label="Selected work" title="Things I've" accent="built." />
+        <SectionHeader index="05" label="Selected work" title="Things I've" accent="built." />
       </div>
       <div ref={container} className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {PROJECTS.map((project, i) => (
