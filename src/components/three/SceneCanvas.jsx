@@ -1,7 +1,7 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 
-const SceneCanvas = ({ children, camera, className = '', dpr = [1, 1.75], eventSource }) => {
+const SceneCanvas = ({ children, camera, className = '', dpr = [1, 1.5], eventSource }) => {
   const ref = useRef(null);
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);

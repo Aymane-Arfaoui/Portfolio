@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CONTACT } from '../constants';
 import { EASE, GhostButton, PrimaryButton, SplitReveal } from './ui/motion';
+import DeferredScene from './three/DeferredScene';
 
 const WaveScene = lazy(() => import('./three/WaveScene'));
 
@@ -32,9 +33,11 @@ function CopyEmail() {
 const Footer = () => (
   <footer id="contact" className="relative overflow-hidden">
     <section className="relative flex min-h-[100svh] flex-col justify-center py-32">
-      <Suspense fallback={null}>
-        <WaveScene className="absolute inset-x-0 bottom-0 h-[65%] opacity-70" />
-      </Suspense>
+      <DeferredScene className="absolute inset-x-0 bottom-0 h-[65%] opacity-70">
+        <Suspense fallback={null}>
+          <WaveScene className="h-full w-full" />
+        </Suspense>
+      </DeferredScene>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-navy-950 to-transparent" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6">

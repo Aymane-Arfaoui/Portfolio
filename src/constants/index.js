@@ -2,14 +2,14 @@ export const HERO_CONTENT = {
   label: "AI Engineer · Aerospace · Forward Deployed",
   headline: "I build AI that aerospace engineers trust.",
   subheadline:
-    "AI engineer who has spent the last three years inside aerospace — at Pratt & Whitney, then forward-deployed on its turbine-disk lines. I connect fragmented maintenance, inspection, and telemetry data into one source of truth, then put ML and AI agents on top that engineers can review, understand, and sign off on.",
+    "AI engineer with nearly three years at Pratt & Whitney, working directly with turbine-disk production teams. I connect fragmented maintenance, inspection, and telemetry data into one source of truth, then put ML and AI agents on top that engineers can review, understand, and sign off on.",
   cta: {
     primary: { text: "See my aerospace work", href: "#aerospace" },
     secondary: { text: "Get in touch", href: "#contact" },
     tertiary: { text: "Get in Touch", href: "#contact" },
   },
   rotatingRoles: ["AI agents", "aerospace data platforms", "ML for production lines", "human-in-the-loop AI"],
-  highlights: ["2.5+ yrs at Pratt & Whitney", "3 aerospace patents pending", "Forward-deployed on turbine-disk lines"],
+  highlights: ["2.5+ yrs at Pratt & Whitney", "3 aerospace patents pending", "Embedded with turbine-disk teams"],
 };
 
 export const IMPACT_STATS = [
@@ -159,7 +159,7 @@ export const PROJECTS = [
   },
   {
     title: "Turbine-Disk Data Platform",
-    type: "Consulting engagement · Pratt & Whitney",
+    type: "Production data platform · Pratt & Whitney",
     description:
       "Data platform built on-site for Pratt & Whitney's turbine-disk lines that unifies telemetry, maintenance records, and inspection data, with ML on top. 23% more conforming parts and 18% fewer quality notifications.",
     technologies: ["Python", "FastAPI", "React", "TypeScript", "Docker", "AutoML"],
@@ -182,13 +182,13 @@ export const PROJECTS = [
 export const EXPERIENCES = [
   {
     period: "03/2026 – Present",
-    role: "AI & Data Engineering Consultant",
+    role: "Founder & AI/Data Engineering Consultant",
     company: "Cogentic Consulting",
     location: "Montreal, QC",
     description:
-      "AI and data engineering consulting for industrial manufacturing clients. Worked on-site with Pratt & Whitney, connecting a live production system and unifying process telemetry, maintenance records, and PI Web inspection data into one queryable source of truth for engineers. On turbine-disk lines this drove a 23% gain in conforming-part quality and 18% fewer quality notifications.",
-    technologies: ["Python", "FastAPI", "React", "TypeScript", "OPC-UA", "Docker", "AutoML"],
-    impact: "23% More Conforming Parts",
+      "Founded a small AI and data engineering consulting startup serving industrial teams. I scope technical problems with clients and build practical data platforms, ML workflows, and internal tools from architecture through deployment.",
+    technologies: ["Python", "FastAPI", "React", "TypeScript", "Docker", "AutoML"],
+    impact: "Consulting Startup Founded",
   },
   {
     period: "04/2026 – 07/2026",

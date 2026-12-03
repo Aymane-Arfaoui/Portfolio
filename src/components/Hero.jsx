@@ -74,9 +74,11 @@ const Hero = ({ ready }) => {
         animate={ready ? { opacity: 1, scale: 1 } : {}}
         transition={{ duration: 2, ease: EASE, delay: 0.3 }}
       >
-        <Suspense fallback={null}>
-          <HeroScene className="h-full w-full" />
-        </Suspense>
+        {ready && (
+          <Suspense fallback={null}>
+            <HeroScene className="h-full w-full" />
+          </Suspense>
+        )}
       </motion.div>
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/70 to-transparent lg:via-navy-950/40" />

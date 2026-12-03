@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { AEROSPACE } from '../constants';
 import { EASE, SectionHeader, TiltCard, fadeUp, stagger } from './ui/motion';
+import DeferredScene from './three/DeferredScene';
 
 const TurbineScene = lazy(() => import('./three/TurbineScene'));
 
@@ -60,9 +61,11 @@ const Aerospace = () => {
           </div>
           <div className="relative aspect-square w-full max-w-[520px] justify-self-center">
             <div className="absolute inset-[18%] rounded-full bg-cyan-400/10 blur-[70px]" />
-            <Suspense fallback={null}>
-              <TurbineScene className="absolute inset-0" />
-            </Suspense>
+            <DeferredScene className="absolute inset-0">
+              <Suspense fallback={null}>
+                <TurbineScene className="h-full w-full" />
+              </Suspense>
+            </DeferredScene>
             <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-slate-600">
               Scroll to spool up
             </span>

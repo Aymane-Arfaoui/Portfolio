@@ -10,7 +10,7 @@ const Preloader = ({ onDone }) => {
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 1800;
+    const duration = 600;
     let frame;
     const tick = (now) => {
       const p = Math.min((now - start) / duration, 1);
@@ -18,7 +18,7 @@ const Preloader = ({ onDone }) => {
       if (p < 1) {
         frame = requestAnimationFrame(tick);
       } else {
-        setTimeout(() => setVisible(false), 250);
+        setVisible(false);
       }
     };
     frame = requestAnimationFrame(tick);
@@ -34,7 +34,7 @@ const Preloader = ({ onDone }) => {
           className="fixed inset-0 z-[100] flex flex-col justify-between bg-navy-950 p-8 sm:p-12"
           exit={{ clipPath: 'inset(0 0 100% 0)' }}
           initial={{ clipPath: 'inset(0 0 0% 0)' }}
-          transition={{ duration: 0.9, ease: EASE }}
+          transition={{ duration: 0.4, ease: EASE }}
         >
           <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.3em] text-slate-500">
             <span>Aymane Arfaoui</span>

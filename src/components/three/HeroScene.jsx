@@ -5,7 +5,7 @@ import { Environment, Float, Icosahedron, Lightformer, MeshDistortMaterial, Spar
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
 import SceneCanvas from './SceneCanvas';
 
-function ParticleShell({ count = 2600, radius = 4.2 }) {
+function ParticleShell({ count = 1800, radius = 4.2 }) {
   const ref = useRef();
   const [positions, colors] = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -59,7 +59,7 @@ function Ring({ radius, tilt, speed, color }) {
   return (
     <group rotation={tilt}>
       <mesh ref={ref}>
-        <torusGeometry args={[radius, 0.006, 16, 200]} />
+        <torusGeometry args={[radius, 0.006, 12, 128]} />
         <meshBasicMaterial color={color} transparent opacity={0.6} toneMapped={false} />
       </mesh>
     </group>
@@ -83,7 +83,7 @@ function Core() {
   return (
     <group ref={group}>
       <Float speed={1.6} rotationIntensity={0.6} floatIntensity={0.9}>
-        <Icosahedron args={[1.25, 32]}>
+        <Icosahedron args={[1.25, 5]}>
           <MeshDistortMaterial
             color="#06122b"
             emissive="#0e7490"
@@ -122,27 +122,29 @@ const HeroScene = ({ className }) => {
     <SceneCanvas
       className={className}
       camera={{ position: [0, 0, 7], fov: 45 }}
-      dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+      dpr={isMobile ? [1, 1.15] : [1, 1.5]}
       eventSource={typeof document !== 'undefined' ? document.body : undefined}
     >
       <ambientLight intensity={0.3} />
       <pointLight position={[5, 4, 5]} intensity={60} color="#22d3ee" />
       <pointLight position={[-5, -3, 2]} intensity={40} color="#a78bfa" />
       <pointLight position={[0, 0, -5]} intensity={30} color="#3b82f6" />
-      <Environment resolution={256}>
+      <Environment resolution={128}>
         <Lightformer intensity={3} color="#22d3ee" position={[0, 0, 5]} rotation={[0, 0, Math.PI / 4]} scale={[12, 0.25, 1]} />
         <Lightformer intensity={2.5} color="#a78bfa" position={[-5, 1, 1]} rotation={[0, Math.PI / 2, 0]} scale={[12, 0.4, 1]} />
         <Lightformer intensity={2} color="#60a5fa" position={[5, -1, 1]} rotation={[0, -Math.PI / 2, 0]} scale={[12, 0.4, 1]} />
         <Lightformer intensity={1} color="#ffffff" position={[0, 6, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[8, 8, 1]} />
       </Environment>
       <Core />
-      <ParticleShell count={isMobile ? 1200 : 2600} />
-      <Sparkles count={60} scale={8} size={2.5} speed={0.3} color="#a5f3fc" />
+      <ParticleShell count={isMobile ? 700 : 1800} />
+      <Sparkles count={isMobile ? 30 : 50} scale={8} size={2.5} speed={0.3} color="#a5f3fc" />
       <CameraRig />
-      <EffectComposer multisampling={0}>
-        <Bloom luminanceThreshold={0.15} luminanceSmoothing={0.9} intensity={1.1} mipmapBlur />
-        <Vignette offset={0.3} darkness={0.7} />
-      </EffectComposer>
+      {!isMobile && (
+        <EffectComposer multisampling={0}>
+          <Bloom luminanceThreshold={0.15} luminanceSmoothing={0.9} intensity={1.1} mipmapBlur />
+          <Vignette offset={0.3} darkness={0.7} />
+        </EffectComposer>
+      )}
     </SceneCanvas>
   );
 };

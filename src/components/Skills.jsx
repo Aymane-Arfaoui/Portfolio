@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { SKILLS } from '../constants';
 import { EASE, SectionHeader } from './ui/motion';
+import DeferredScene from './three/DeferredScene';
 
 const SkillSphere = lazy(() => import('./three/SkillSphere'));
 
@@ -28,9 +29,11 @@ const Skills = () => {
           <div className="relative aspect-square w-full">
             <div className="absolute inset-[20%] rounded-full border border-white/5" />
             <div className="absolute inset-[5%] rounded-full border border-dashed border-white/[0.04] animate-spin-slow" />
-            <Suspense fallback={null}>
-              <SkillSphere words={sphereWords} className="absolute inset-0" />
-            </Suspense>
+            <DeferredScene className="absolute inset-0">
+              <Suspense fallback={null}>
+                <SkillSphere words={sphereWords} className="h-full w-full" />
+              </Suspense>
+            </DeferredScene>
             <p className="absolute bottom-0 left-0 right-0 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-slate-600">
               Move your cursor · hover a skill
             </p>

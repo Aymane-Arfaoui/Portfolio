@@ -113,6 +113,8 @@ function ProjectCard({ project, index, total, progress }) {
               <img
                 src={img}
                 alt={`${project.title} screenshot`}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-left-top transition-transform duration-[1.2s] ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/20 to-transparent" />
